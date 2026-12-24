@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ProviderHub.App/ProviderHub.App.csproj" />
+  <Project Path="ProviderHub.Core/ProviderHub.Core.csproj" />
+  <Project Path="ProviderHub.Infrastructure/ProviderHub.Infrastructure.csproj" />
+  <Project Path="ProviderHub.Tests/ProviderHub.Tests.csproj" />
+</Solution>

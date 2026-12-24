@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="ProviderHub.App.Views.AboutPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Page.Transitions>
+        <TransitionCollection>
+            <NavigationThemeTransition />
+        </TransitionCollection>
+    </Page.Transitions>
+
+    <ScrollViewer>
+        <Grid Padding="16,16,24,16" RowSpacing="14" HorizontalAlignment="Stretch">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Hero -->
+            <Border Grid.Row="0" CornerRadius="16" Padding="20,16" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColor}" />
+                        <GradientStop Offset="1" Color="{ThemeResource SystemAccentColorLight2}" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Style="{StaticResource HeroAvatarStyle}">
+                        <FontIcon Glyph="&#xE946;" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                        <TextBlock Text="About ProviderHub" FontSize="26" FontWeight="SemiBold" Foreground="White" />
+                        <TextBlock x:Name="VersionLine" Text="Version 1.0.0" Foreground="White" Opacity="0.85" FontSize="14" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.Row="1" Spacing="14">
+                <!-- Author -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE77B;" FontSize="16" Opacity="0.75" VerticalAlignment="Center" />
+                            <TextBlock Text="Author" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock x:Name="AuthorName" Text="Mahantor" FontSize="18" FontWeight="SemiBold" />
+                        <HyperlinkButton Content="https://github.com/Mahantor" Tag="https://github.com/Mahantor" Click="OnOpenLink" Padding="0,2" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Features -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE8EF;" FontSize="16" Opacity="0.75" VerticalAlignment="Center" />
+                            <TextBlock Text="Features" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock Text="• Manage AI providers, API keys and models in one place" TextWrapping="Wrap" />
+                        <TextBlock Text="• Bulk add keys, clipboard Grabber, test keys &amp; models" TextWrapping="Wrap" />
+                        <TextBlock Text="• Multiple tagged Base URLs per provider" TextWrapping="Wrap" />
+                        <TextBlock Text="• Rich notes with images and clickable links" TextWrapping="Wrap" />
+                        <TextBlock Text="• Proxy pools, Cloudflare workers, secure secret storage" TextWrapping="Wrap" />
+                        <TextBlock Text="• Offline import / export (portable txt snapshots)" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Tech -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE943;" FontSize="16" Opacity="0.75" VerticalAlignment="Center" />
+                            <TextBlock Text="Built with" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock x:Name="TechLine" Text="WinUI 3 (Windows App SDK 2.4) • .NET 10 • SQLite" TextWrapping="Wrap" Opacity="0.85" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <InfoBar Grid.Row="2" x:Name="AboutBar" IsOpen="False" IsClosable="True" HorizontalAlignment="Stretch" />
+        </Grid>
+    </ScrollViewer>
+</Page>
